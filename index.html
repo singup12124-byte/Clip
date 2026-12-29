@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index.html</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            400: '#a78bfa',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.45s ease-out forwards',
+                        'slide-up': 'slideUp 0.45s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.10) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.35);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-violet-500/30 selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-white/5 bg-zinc-950/75 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-500/20">
+                    <i data-lucide="scissors" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-1.5">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">index.html</span>
+                    </h1>
+                    <p class="text-[11px] text-zinc-400 -mt-1 hidden sm:block">Extract viral clips from YouTube podcasts</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    AI Ready
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Hero & YouTube Link Input Section -->
+        <section class="max-w-3xl mx-auto text-center mb-12 animate-fade-in">
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                Turn Long Podcasts into <br class="hidden sm:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400">Viral Short Clips</span>
+            </h2>
+            <p class="text-zinc-400 text-sm sm:text-base mb-8 max-w-xl mx-auto">
+                Paste any YouTube podcast link below. index.html detects high-retention hooks, debates, and golden nuggets automatically.
+            </p>
+
+            <!-- Input Form -->
+            <div class="glass-card rounded-2xl p-2 sm:p-2.5 shadow-2xl shadow-violet-950/20">
+                <form id="analyze-form" class="flex flex-col sm:flex-row gap-2">
+                    <div class="relative flex-1 flex items-center">
+                        <i data-lucide="link-2" class="w-5 h-5 text-zinc-500 absolute left-3.5 pointer-events-none"></i>
+                        <input
+                            type="url"
+                            id="youtube-url"
+                            required
+                            placeholder="https://www.youtube.com/watch?v=..."
+                            class="w-full bg-zinc-900/80 text-white placeholder-zinc-500 pl-11 pr-4 py-3.5 rounded-xl border border-white/5 focus:outline-none focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20 transition text-sm"
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        id="analyze-btn"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/25 transition-all active:scale-[0.98] whitespace-nowrap"
+                    >
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        Extract Clips
+                    </button>
+                </form>
+            </div>
+
+            <!-- Try Demo Podcast Button -->
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-500">
+                <span>No link handy?</span>
+                <button
+                    type="button"
+                    id="demo-btn"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 transition active:scale-[0.98]"
+                >
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5 text-violet-400"></i>
+                    Try Demo Podcast
+                </button>
+            </div>
+        </section>
+
+        <!-- Simulated AI Analysis Progress Bar -->
+        <section id="processing-section" class="hidden max-w-2xl mx-auto mb-12 animate-fade-in">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 text-center">
+                <div class="w-12 h-12 rounded-full bg-violet-500/10 border border-violet-500/20 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="loader-2" class="w-6 h-6 text-violet-400 animate-spin"></i>
+                </div>
+                <h3 id="processing-step" class="text-lg font-semibold text-white mb-2">Fetching transcript...</h3>
+                <p id="processing-sub" class="text-xs text-zinc-400 mb-6">Connecting to video stream & indexing audio segments</p>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden border border-white/5 mb-3">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 rounded-full transition-all duration-300 w-0"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-mono text-zinc-500">
+                    <span>index.html Engine v2.4</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section id="results-section" class="hidden animate-slide-up">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/5">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="flame" class="w-5 h-5 text-orange-400"></i>
+                        AI-Suggested Viral Clips
+                    </h3>
+                    <p id="results-meta" class="text-xs text-zinc-400 mt-1">Showing top moments sorted by predicted retention & viral score.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button
+                        id="export-all-json-btn"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 text-xs font-medium transition"
+                    >
+                        <i data-lucide="braces" class="w-4 h-4 text-violet-400"></i>
+                        Export All (JSON)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                <!-- Left Column: Embedded YouTube Player & Custom Clip Trimmer -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="glass-card rounded-2xl overflow-hidden lg:sticky lg:top-24">
+                        <!-- Responsive Video Container -->
+                        <div class="aspect-video bg-black relative w-full">
+                            <iframe
+                                id="yt-player"
+                                class="w-full h-full"
+                                src=""
+                                title="YouTube Podcast Player"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="p-4 border-t border-white/5 flex items-center justify-between bg-zinc-950/50 gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2 h-2 rounded-full bg-red-500 flex-shrink-0"></span>
+                                <span id="now-playing-label" class="text-xs font-medium text-zinc-300 truncate">Full Podcast Preview</span>
+                            </div>
+                            <span id="now-playing-time" class="text-[11px] font-mono text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 flex-shrink-0">00:00</span>
+                        </div>
+
+                        <!-- Custom Clip Trimmer -->
+                        <div class="p-5 border-t border-white/5">
+                            <h4 class="text-sm font-semibold text-white flex items-center gap-2 mb-1.5">
+                                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-violet-400"></i>
+                                Custom Clip Trimmer
+                            </h4>
+                            <p class="text-xs text-zinc-400 mb-4">Set custom start/end timestamps to preview or add a clip to your list.</p>
+
+                            <form id="custom-clip-form" class="space-y-3">
+                                <div>
+                                    <label for="custom-title" class="block text-[11px] font-medium text-zinc-400 mb-1">Clip Title</label>
+                                    <input
+                                        type="text"
+                                        id="custom-title"
+                                        required
+                                        placeholder="e.g., Golden Advice on Consistency"
+                                        class="w-full bg-zinc-900 text-white placeholder-zinc-600 px-3 py-2 rounded-lg border border-white/10 text-xs focus:outline-none focus:border-violet-500"
+                                    />
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="custom-start" class="block text-[11px] font-medium text-zinc-400 mb-1">Start (MM:SS)</label>
+                                        <input
+                                            type="text"
+                                            id="custom-start"
+                                            required
+                                            pattern="[0-9]{1,2}:[0-5][0-9]"
+                                            placeholder="01:30"
+                                            class="w-full bg-zinc-900 text-white placeholder-zinc-600 px-3 py-2 rounded-lg border border-white/10 text-xs font-mono focus:outline-none focus:border-violet-500"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label for="custom-end" class="block text-[11px] font-medium text-zinc-400 mb-1">End (MM:SS)</label>
+                                        <input
+                                            type="text"
+                                            id="custom-end"
+                                            required
+                                            pattern="[0-9]{1,2}:[0-5][0-9]"
+                                            placeholder="02:45"
+                                            class="w-full bg-zinc-900 text-white placeholder-zinc-600 px-3 py-2 rounded-lg border border-white/10 text-xs font-mono focus:outline-none focus:border-violet-500"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                    <button
+                                        type="button"
+                                        id="custom-preview-btn"
+                                        class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium border border-white/10 transition"
+                                    >
+                                        <i data-lucide="play" class="w-3.5 h-3.5 text-violet-400"></i>
+                                        Preview Range
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition shadow-md shadow-violet-600/20"
+                                    >
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        Add to List
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Viral Clip Cards List -->
+                <div class="lg:col-span-7">
+                    <div id="clips-container" class="flex flex-col gap-4">
+                        <!-- Clip cards injected dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Export / Download Modal -->
+    <div id="export-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+        <div class="glass-card rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-white/10 relative">
+            <button
+                type="button"
+                id="close-modal-btn"
+                class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition"
+                aria-label="Close modal"
+            >
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white">Export & Download Clip</h3>
+                    <p id="modal-clip-title" class="text-xs text-zinc-400 truncate max-w-[320px]">Clip Title</p>
+                </div>
+            </div>
+
+            <!-- Backend Requirement Notice -->
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3.5 mb-5 flex items-start gap-2.5">
+                <i data-lucide="info" class="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                <p class="text-[11px] text-amber-100/90 leading-relaxed">
+                    <strong>Note on Direct MP4 Downloads:</strong> Because of browser security & YouTube policies, direct video file downloading/cutting requires a backend server (e.g., <code class="px-1 py-0.5 rounded bg-black/40 text-amber-300">yt-dlp</code> + <code class="px-1 py-0.5 rounded bg-black/40 text-amber-300">FFmpeg</code>). You can download this clip's <strong>metadata, SRT subtitles, or FFmpeg command</strong> right now directly from your browser.
+                </p>
+            </div>
+
+            <!-- Clip Metadata Summary -->
+            <div class="bg-zinc-950/70 rounded-xl p-3.5 border border-white/5 mb-5 flex items-center justify-between text-xs font-mono">
+                <span class="text-zinc-400">Timestamp:</span>
+                <span id="modal-clip-time" class="text-violet-400 font-semibold">00:00 - 00:00</span>
+            </div>
+
+            <!-- FFmpeg Command Copy Box -->
+            <div class="mb-5">
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="text-[11px] font-medium text-zinc-400">FFmpeg Command (Terminal)</label>
+                    <button
+                        type="button"
+                        id="copy-ffmpeg-btn"
+                        class="text-[11px] text-violet-400 hover:text-violet-300 font-medium inline-flex items-center gap-1 transition"
+                    >
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                        Copy Command
+                    </button>
+                </div>
+                <pre id="modal-ffmpeg-code" class="bg-zinc-950 text-emerald-400 text-[11px] font-mono p-3 rounded-xl border border-white/10 overflow-x-auto whitespace-pre-wrap break-all"></pre>
+            </div>
+
+            <!-- Direct Browser Download Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button
+                    type="button"
+                    id="download-json-btn"
+                    class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition"
+                >
+                    <i data-lucide="braces" class="w-3.5 h-3.5"></i>
+                    JSON
+                </button>
+                <button
+                    type="button"
+                    id="download-srt-btn"
+                    class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold border border-white/10 transition"
+                >
+                    <i data-lucide="subtitles" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    SRT
+                </button>
+                <button
+                    type="button"
+                    id="download-sh-btn"
+                    class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold border border-white/10 transition"
+                >
+                    <i data-lucide="terminal" class="w-3.5 h-3.5 text-fuchsia-400"></i>
+                    FFmpeg (.sh)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-zinc-950/60 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+            <p>&copy; 2026 index.html. Built for podcast creators.</p>
+            <p>Dark-mode single-file web app powered by Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Application State
+        let currentVideoId = '';
+        let currentClips = [];
+        let activeModalClip = null;
+
+        // Public demo YouTube podcast link
+        const DEMO_URL = 'https://www.youtube.com/watch?v=rStL7niR7gs';
+
+        // Simulated AI-detected viral podcast clips
+        const SAMPLE_CLIPS = [
+            {
+                id: 'clip-1',
+                title: 'The Biggest Mistake Founders Make Early On',
+                score: 98,
+                startStr: '04:12',
+                endStr: '05:08',
+                summary: 'High-retention contrarian hook explaining why building in stealth mode destroys early momentum and how talking to users daily fixes it.',
+                tag: 'High Hook'
+            },
+            {
+                id: 'clip-2',
+                title: 'Why 90% of AI Products Fail in 6 Months',
+                score: 94,
+                startStr: '11:24',
+                endStr: '12:15',
+                summary: 'Strong emotional pacing and clear breakdown of wrapper fatigue versus deep workflow integration.',
+                tag: 'Debate'
+            },
+            {
+                id: 'clip-3',
+                title: 'How to Cold Email Any Billionaire',
+                score: 91,
+                startStr: '18:05',
+                endStr: '18:52',
+                summary: 'Actionable 3-sentence framework with a real-life success story that triggers high bookmark and share rates.',
+                tag: 'Actionable'
+            },
+            {
+                id: 'clip-4',
+                title: 'The Exact Moment We Hit Product-Market Fit',
+                score: 87,
+                startStr: '26:40',
+                endStr: '27:35',
+                summary: 'Relatable storytelling peak describing server crashes and organic word-of-mouth growth.',
+                tag: 'Story'
+            },
+            {
+                id: 'clip-5',
+                title: 'One Daily Habit That Doubled My Focus',
+                score: 85,
+                startStr: '34:10',
+                endStr: '34:58',
+                summary: 'Concise, punchy productivity tip perfect for YouTube Shorts and Instagram Reels loops.',
+                tag: 'Golden Nugget'
+            }
+        ];
+
+        // DOM Elements
+        const analyzeForm = document.getElementById('analyze-form');
+        const urlInput = document.getElementById('youtube-url');
+        const demoBtn = document.getElementById('demo-btn');
+        const processingSection = document.getElementById('processing-section');
+        const processingStep = document.getElementById('processing-step');
+        const processingSub = document.getElementById('processing-sub');
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('progress-percent');
+        const resultsSection = document.getElementById('results-section');
+        const ytPlayer = document.getElementById('yt-player');
+        const nowPlayingLabel = document.getElementById('now-playing-label');
+        const nowPlayingTime = document.getElementById('now-playing-time');
+        const clipsContainer = document.getElementById('clips-container');
+        const customClipForm = document.getElementById('custom-clip-form');
+        const customPreviewBtn = document.getElementById('custom-preview-btn');
+        const exportAllJsonBtn = document.getElementById('export-all-json-btn');
+        const toastContainer = document.getElementById('toast-container');
+
+        // Modal Elements
+        const exportModal = document.getElementById('export-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalClipTitle = document.getElementById('modal-clip-title');
+        const modalClipTime = document.getElementById('modal-clip-time');
+        const modalFfmpegCode = document.getElementById('modal-ffmpeg-code');
+        const copyFfmpegBtn = document.getElementById('copy-ffmpeg-btn');
+        const downloadJsonBtn = document.getElementById('download-json-btn');
+        const downloadSrtBtn = document.getElementById('download-srt-btn');
+        const downloadShBtn = document.getElementById('download-sh-btn');
+
+        // Helper: Extract YouTube Video ID
+        function extractYouTubeID(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        // Helper: Convert MM:SS to Seconds
+        function timeToSeconds(timeStr) {
+            const parts = timeStr.split(':').map(Number);
+            if (parts.length === 2) return (parts[0] * 60) + parts[1];
+            if (parts.length === 3) return (parts[0] * 3600) + (parts[1] * 60) + parts[2];
+            return 0;
+        }
+
+        // Helper: Format MM:SS to SRT HH:MM:SS,000
+        function toSrtTimestamp(timeStr) {
+            const total = timeToSeconds(timeStr);
+            const hrs = String(Math.floor(total / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+            const secs = String(total % 60).padStart(2, '0');
+            return `${hrs}:${mins}:${secs},000`;
+        }
+
+        // Helper: Toast Notification
+        function showToast(title, message, type = 'info') {
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'border-violet-500/40 bg-zinc-900/95 text-white',
+                success: 'border-emerald-500/40 bg-zinc-900/95 text-white',
+                warning: 'border-amber-500/40 bg-zinc-900/95 text-white',
+                error: 'border-red-500/40 bg-zinc-900/95 text-white'
+            };
+            const icons = {
+                info: '<i data-lucide="info" class="w-5 h-5 text-violet-400 flex-shrink-0"></i>',
+                success: '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 flex-shrink-0"></i>',
+                warning: '<i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>',
+                error: '<i data-lucide="x-circle" class="w-5 h-5 text-red-400 flex-shrink-0"></i>'
+            };
+
+            toast.className = `pointer-events-auto rounded-xl border p-4 shadow-2xl backdrop-blur-md flex items-start gap-3 transition-all duration-300 translate-y-2 opacity-0 ${colors[type]}`;
+            toast.innerHTML = `
+                ${icons[type]}
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-xs font-semibold text-white">${title}</h4>
+                    <p class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">${message}</p>
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Helper: Download Browser File
+        function triggerDownload(filename, content, mimeType = 'text/plain;charset=utf-8') {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Helper: Generate FFmpeg Command
+        function buildFfmpegCommand(clip) {
+            const safeSlug = clip.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            const ytUrl = `https://www.youtube.com/watch?v=${currentVideoId}`;
+            return `yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/mp4" "${ytUrl}" -o "podcast.mp4" && ffmpeg -ss ${clip.startStr} -to ${clip.endStr} -i "podcast.mp4" -c copy "${safeSlug || 'clip'}.mp4"`;
+        }
+
+        // Demo Podcast Button
+        demoBtn.addEventListener('click', () => {
+            urlInput.value = DEMO_URL;
+            analyzeForm.dispatchEvent(new Event('submit'));
+        });
+
+        // Analyze Form Submit
+        analyzeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const videoId = extractYouTubeID(urlInput.value.trim());
+            if (!videoId) {
+                showToast('Invalid YouTube URL', 'Please paste a valid YouTube video or podcast link.', 'error');
+                return;
+            }
+            currentVideoId = videoId;
+            startSimulatedProcessing();
+        });
+
+        // Simulated AI Progress Bar
+        function startSimulatedProcessing() {
+            resultsSection.classList.add('hidden');
+            processingSection.classList.remove('hidden');
+            processingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            const steps = [
+                { percent: 25, title: 'Fetching transcript...', sub: 'Extracting closed captions and speaker diarization' },
+                { percent: 60, title: 'Analyzing viral moments...', sub: 'Scoring hooks, emotional peaks, and retention signals' },
+                { percent: 90, title: 'Generating timeline clips...', sub: 'Refining exact start/end timestamps & summaries' },
+                { percent: 100, title: 'Complete!', sub: '5 viral clips ready to preview & export' }
+            ];
+
+            let currentStep = 0;
+            progressBar.style.width = '5%';
+            progressPercent.textContent = '5%';
+
+            const interval = setInterval(() => {
+                if (currentStep >= steps.length) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        processingSection.classList.add('hidden');
+                        showResults();
+                    }, 350);
+                    return;
+                }
+                const step = steps[currentStep];
+                progressBar.style.width = `${step.percent}%`;
+                progressPercent.textContent = `${step.percent}%`;
+                processingStep.textContent = step.title;
+                processingSub.textContent = step.sub;
+                currentStep++;
+            }, 600);
+        }
+
+        // Display Results Dashboard
+        function showResults() {
+            currentClips = [...SAMPLE_CLIPS];
+            ytPlayer.src = `https://www.youtube.com/embed/${currentVideoId}?rel=0&modestbranding=1`;
+            nowPlayingLabel.textContent = 'Full Podcast Preview';
+            nowPlayingTime.textContent = '00:00';
+
+            renderClips();
+            resultsSection.classList.remove('hidden');
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('Analysis Complete', `Found ${currentClips.length} viral timeline clips.`, 'success');
+        }
+
+        // Render Viral Clip Cards
+        function renderClips() {
+            clipsContainer.innerHTML = '';
+
+            currentClips.forEach((clip) => {
+                const startSec = timeToSeconds(clip.startStr);
+                const endSec = timeToSeconds(clip.endStr);
+                const durationSec = Math.max(0, endSec - startSec);
+
+                const scoreColor = clip.score >= 90
+                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                    : clip.score >= 85
+                        ? 'bg-violet-500/10 text-violet-400 border-violet-500/20'
+                        : 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-5 transition-all duration-200 hover:shadow-xl hover:shadow-violet-950/10';
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${scoreColor}">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i>
+                                ${clip.score}/100 Viral Score
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/5 text-zinc-400 text-[10px] font-medium border border-white/5">
+                                ${clip.tag || 'Custom'}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-xs font-mono text-zinc-300 bg-zinc-900 px-2.5 py-1 rounded-lg border border-white/5">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-violet-400"></i>
+                            ${clip.startStr} - ${clip.endStr}
+                            <span class="text-zinc-500 text-[10px]">(${durationSec}s)</span>
+                        </div>
+                    </div>
+
+                    <h4 class="text-base font-bold text-white mb-2">${clip.title}</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed mb-4">${clip.summary}</p>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-white/5">
+                        <button
+                            type="button"
+                            onclick="previewClip('${clip.id}')"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition shadow-md shadow-violet-600/20"
+                        >
+                            <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                            Play Preview
+                        </button>
+                        <button
+                            type="button"
+                            onclick="openExportModal('${clip.id}')"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 text-xs font-medium transition"
+                        >
+                            <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            Download Clip
+                        </button>
+                    </div>
+                `;
+                clipsContainer.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Jump Embedded Player to Clip Start/End Timestamps
+        window.previewClip = function(clipId) {
+            const clip = currentClips.find(c => c.id === clipId);
+            if (!clip || !currentVideoId) return;
+
+            const startSec = timeToSeconds(clip.startStr);
+            const endSec = timeToSeconds(clip.endStr);
+
+            ytPlayer.src = `https://www.youtube.com/embed/${currentVideoId}?start=${startSec}&end=${endSec}&autoplay=1&rel=0&modestbranding=1`;
+            nowPlayingLabel.textContent = clip.title;
+            nowPlayingTime.textContent = `${clip.startStr} - ${clip.endStr}`;
+
+            if (window.innerWidth < 1024) {
+                ytPlayer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            showToast('Jumping to Clip', `Playing "${clip.title}" (${clip.startStr} - ${clip.endStr}).`, 'info');
+        };
+
+        // Open Export / Download Modal
+        window.openExportModal = function(clipId) {
+            const clip = currentClips.find(c => c.id === clipId);
+            if (!clip) return;
+
+            activeModalClip = clip;
+            modalClipTitle.textContent = clip.title;
+            modalClipTime.textContent = `${clip.startStr} - ${clip.endStr}`;
+            modalFfmpegCode.textContent = buildFfmpegCommand(clip);
+
+            exportModal.classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        // Close Modal
+        function closeModal() {
+            exportModal.classList.add('hidden');
+            activeModalClip = null;
+        }
+        closeModalBtn.addEventListener('click', closeModal);
+        exportModal.addEventListener('click', (e) => {
+            if (e.target === exportModal) closeModal();
+        });
+
+        // Copy FFmpeg Command (using document.execCommand for iframe compatibility)
+        copyFfmpegBtn.addEventListener('click', () => {
+            if (!activeModalClip) return;
+            const text = buildFfmpegCommand(activeModalClip);
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied!', 'FFmpeg command copied to clipboard.', 'success');
+            } catch (err) {
+                showToast('Copy Failed', 'Please select and copy the command manually.', 'error');
+            }
+            document.body.removeChild(textarea);
+        });
+
+        // Modal Download: JSON
+        downloadJsonBtn.addEventListener('click', () => {
+            if (!activeModalClip) return;
+            const payload = {
+                videoId: currentVideoId,
+                videoUrl: `https://www.youtube.com/watch?v=${currentVideoId}`,
+                clip: activeModalClip,
+                ffmpegCommand: buildFfmpegCommand(activeModalClip)
+            };
+            triggerDownload(
+                `podclip-${activeModalClip.startStr.replace(':', '-')}.json`,
+                JSON.stringify(payload, null, 2),
+                'application/json;charset=utf-8'
+            );
+            showToast('JSON Downloaded', 'Clip metadata exported successfully.', 'success');
+        });
+
+        // Modal Download: SRT
+        downloadSrtBtn.addEventListener('click', () => {
+            if (!activeModalClip) return;
+            const srt = `1\n${toSrtTimestamp(activeModalClip.startStr)} --> ${toSrtTimestamp(activeModalClip.endStr)}\n${activeModalClip.title}\n\n${activeModalClip.summary}\n`;
+            triggerDownload(
+                `podclip-${activeModalClip.startStr.replace(':', '-')}.srt`,
+                srt,
+                'text/plain;charset=utf-8'
+            );
+            showToast('SRT Downloaded', 'Subtitle timestamp file saved.', 'success');
+        });
+
+        // Modal Download: FFmpeg Shell Script
+        downloadShBtn.addEventListener('click', () => {
+            if (!activeModalClip) return;
+            const script = `#!/usr/bin/env bash\n# index.html Export Script\n# Requires yt-dlp and ffmpeg installed\n\n${buildFfmpegCommand(activeModalClip)}\n`;
+            triggerDownload(
+                `cut-${activeModalClip.startStr.replace(':', '-')}.sh`,
+                script,
+                'text/x-shellscript;charset=utf-8'
+            );
+            showToast('Script Downloaded', 'Run this .sh file in your terminal to cut the MP4.', 'success');
+        });
+
+        // Export All Clips as JSON
+        exportAllJsonBtn.addEventListener('click', () => {
+            if (!currentClips.length) return;
+            const payload = {
+                videoId: currentVideoId,
+                videoUrl: `https://www.youtube.com/watch?v=${currentVideoId}`,
+                exportedAt: new Date().toISOString(),
+                clips: currentClips.map(clip => ({
+                    ...clip,
+                    ffmpegCommand: buildFfmpegCommand(clip)
+                }))
+            };
+            triggerDownload(
+                `podclip-all-${currentVideoId}.json`,
+                JSON.stringify(payload, null, 2),
+                'application/json;charset=utf-8'
+            );
+            showToast('All Clips Exported', `Saved ${currentClips.length} clips to JSON.`, 'success');
+        });
+
+        // Custom Clip Trimmer: Preview Range Only
+        customPreviewBtn.addEventListener('click', () => {
+            const startStr = document.getElementById('custom-start').value.trim();
+            const endStr = document.getElementById('custom-end').value.trim();
+            const title = document.getElementById('custom-title').value.trim() || 'Custom Preview Range';
+
+            if (!startStr || !endStr) {
+                showToast('Missing Timestamps', 'Enter both Start and End times (MM:SS).', 'warning');
+                return;
+            }
+            const startSec = timeToSeconds(startStr);
+            const endSec = timeToSeconds(endStr);
+            if (endSec <= startSec) {
+                showToast('Invalid Range', 'End time must be after Start time.', 'error');
+                return;
+            }
+            ytPlayer.src = `https://www.youtube.com/embed/${currentVideoId}?start=${startSec}&end=${endSec}&autoplay=1&rel=0&modestbranding=1`;
+            nowPlayingLabel.textContent = title;
+            nowPlayingTime.textContent = `${startStr} - ${endStr}`;
+            showToast('Previewing Range', `Playing ${startStr} to ${endStr}.`, 'info');
+        });
+
+        // Custom Clip Trimmer: Add to Clip List
+        customClipForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('custom-title').value.trim();
+            const startStr = document.getElementById('custom-start').value.trim();
+            const endStr = document.getElementById('custom-end').value.trim();
+
+            const startSec = timeToSeconds(startStr);
+            const endSec = timeToSeconds(endStr);
+
+            if (endSec <= startSec) {
+                showToast('Invalid Time Range', 'End timestamp must be later than start timestamp.', 'error');
+                return;
+            }
+
+            const newClip = {
+                id: `custom-${Date.now()}`,
+                title,
+                score: 90,
+                startStr,
+                endStr,
+                summary: 'Manually trimmed custom clip added via the index.html Timeline Trimmer.',
+                tag: 'Custom'
+            };
+
+            currentClips.unshift(newClip);
+            renderClips();
+            customClipForm.reset();
+            showToast('Custom Clip Added', `"${title}" (${startStr} - ${endStr}) added to your list.`, 'success');
+        });
+    </script>
+</body>
+</html>
